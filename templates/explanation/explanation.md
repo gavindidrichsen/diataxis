@@ -18,6 +18,7 @@
 - Placeholder text removed.
 - Purpose questions are document-specific.
 - Related Topics links are all concrete and valid.
+- The ticket the work belongs to is a link in the first sentence of Background (for example [`CAT-2945`](https://perforce.atlassian.net/browse/CAT-2945)), not a bare ID.
 - Each code reference includes both a link and an explanatory code sample.
 - File setup instructions use “Create <file>” + code block format (no `cat > ...` heredoc flow).
 - Evidence Discipline (see common.metadata) applied: every factual sub-claim is either backed by a first-hand citation (permalink, quoted log line, Slack ts, ticket ID) or explicitly marked `**Inferred, not proven.**` with its named upgrade-path and reason-not-verified. No weasel-words masking inference — verified by `grep -nE "clearly|must have|obviously|certainly|we know that|presumably"` on the finished doc.
@@ -35,7 +36,7 @@ This document answers:
 
 ## Background
 
-The problem that set up this investigation (keep it brief — this is context, not the subject): what was being fixed, and what about the system's behaviour was surprising or unclear...
+The ticket (as a link, first), then the problem that set up this investigation (keep it brief — this is context, not the subject): what was being fixed, and what about the system's behaviour was surprising or unclear...
 
 ## Key Concepts
 

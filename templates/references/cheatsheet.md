@@ -5,12 +5,19 @@
 **Purpose:** Operational "glance-and-go" reference. Holds ALL commands for the tool/topic.
 The reader is mid-task and scanning for the right command — not learning, not reading for context.
 
+**Keep it simple — this is the point of a cheatsheet (strict):**
+- A cheatsheet gives the reader manual command-line tools to perform an operational task: a standard flow, or repeating an issue / reproducing a bug.
+- Show it as simple, copy-pasteable steps in code blocks. Code first, minimal prose; if a step needs explaining, it is too complex — simplify the step or link out.
+- Put a short comment ABOVE each command saying why it is run, so the flow of logic reads top to bottom. Never trail comments after the command.
+- Write every step as plain sequential commands, one per line: a `cd` on its own line followed by the command, never subshells `( ... )`, `&&` chains, or other clever one-liners, because they are harder to follow.
+- Prefer the plain command over a wrapper, helper, or clever one-liner. One concern per block; a reader should be able to run the blocks in order without interpretation.
+
 **What belongs here:**
 - Commands, flags, and YAML/config snippets with short inline comments.
 - Tables for option/flag/value lookup grids.
 - One-liner "Gotchas" for non-obvious behaviour that bites people at the command line.
 - Callout links to explanation or how-to docs for anything that needs more than one line of prose.
-- **Any script that the cheatsheet's commands invoke.** A cheatsheet is a manual-run reference, so it must be self-contained: if a command reads `bolt script run scripts/foo.ps1`, the body of `foo.ps1` MUST appear inside the cheatsheet — either inline in the section that invokes it, or in a `## Scripts` appendix at the bottom for anything longer than ~20 lines. A cheatsheet that points at an external script file the reader has to open separately has failed the glance-and-go test.
+- **The body of any file the commands need.** A cheatsheet is a manual-run reference and must be self-contained: it never points at, `cd`s into, or runs a script or directory that lives outside the document (no `scripts/foo.ps1`, no `cd $REPO/dump/...`) — if that file is gone, the command breaks. Show the real command. If a file is genuinely needed, say "Create <file>" and put its body in the cheatsheet — inline, or in a `## Scripts` appendix for anything longer than ~20 lines. Any working directory is a `mkdir -p` step the cheatsheet performs itself.
 
 **What does NOT belong here:**
 - Multi-paragraph explanations — link to an explanation doc instead.
@@ -47,9 +54,10 @@ The reader is mid-task and scanning for the right command — not learning, not 
 
 **Self-contained code rule (strict):**
 - The cheatsheet is the reader's single-page reference for running the topic manually. Every script, snippet, or file referenced by name in a command MUST have its body reproduced somewhere in this same document.
-- Small scripts (≤ ~20 lines): inline the body directly under the command that invokes it, in a fenced code block whose first line is a `# filename.ext` comment.
+- Never reference a script by an external path. Commands run the real tool directly; a needed file is created by the reader from the body shown here ("Create <file>" + code block).
+- Small files (≤ ~20 lines): inline the body directly under the command that needs it, in a fenced code block whose first line is a `# filename.ext` comment.
 - Larger scripts: place them in a `## Scripts` H2 appendix at the bottom (before `## Related Topics`). Each script gets an H3 named after the filename, followed by a fenced code block containing the full file contents.
-- The Quick Reference table's script-invocation entries should point at the appendix section they're mirrored in — e.g. `bolt script run scripts/02-download-pdk-msi.ps1 ...` in the table, with a `↓` reference or wiki-anchor to `## Scripts → 02-download-pdk-msi.ps1` below.
+- The Quick Reference table's entries that need a created file should point at the appendix section holding its body, with a `↓` reference or wiki-anchor to `## Scripts → <filename>` below — never at a path elsewhere on disk.
 - Rationale — *why* the script exists, *how* it was derived, *when* it should evolve — does NOT belong in the cheatsheet; that goes in a linked `dia explanation new` doc.
 
 **Linking rules:**
